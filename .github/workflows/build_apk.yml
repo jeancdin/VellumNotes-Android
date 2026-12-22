@@ -18,7 +18,7 @@ jobs:
 
       - name: Actualizar file_picker a version compatible con Android 36+
         run: |
-          sed -i 's/file_picker: \^8.0.0/file_picker: any/g' pubspec.yaml
+          sed -i 's/file_picker: \^8.0.0/file_picker: ^10.0.0/g' pubspec.yaml
 
       - name: Configurar Java 17
         uses: actions/setup-java@v4
