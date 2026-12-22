@@ -17,7 +17,8 @@ jobs:
         run: unzip -o vellum_notes_android.zip -x ".github/*"
 
       - name: Actualizar file_picker a version compatible con Android 36+
-        run: sed -i 's/file_picker: \^8.0.0/file_picker: any/g' pubspec.yaml
+        run: |
+          sed -i 's/file_picker: \^8.0.0/file_picker: any/g' pubspec.yaml
 
       - name: Configurar Java 17
         uses: actions/setup-java@v4
@@ -35,7 +36,8 @@ jobs:
         run: flutter create . --org com.vellumnotes --project-name vellum_notes_android --platforms android
 
       - name: Cambiar nombre visible de la app a VellumNotes
-        run: sed -i 's/android:label="[^"]*"/android:label="VellumNotes"/g' android/app/src/main/AndroidManifest.xml
+        run: |
+          sed -i 's/android:label="[^"]*"/android:label="VellumNotes"/g' android/app/src/main/AndroidManifest.xml
 
       - name: Instalar dependencias
         run: flutter pub get
